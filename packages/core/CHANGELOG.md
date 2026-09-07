@@ -1,6 +1,6 @@
 # Changelog — @useremember/core
 
-## Unreleased — efficiency
+## 0.3.2 — 2026-09-06 (efficiency)
 
 - Bound local inference to eight texts per call, serialize concurrent inference,
   and yield between batches. Keep existing model and ranking defaults.
