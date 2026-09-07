@@ -1,5 +1,17 @@
 # Changelog — @useremember/core
 
+## Unreleased — efficiency
+
+- Bound local inference to eight texts per call, serialize concurrent inference,
+  and yield between batches. Keep existing model and ranking defaults.
+- Reuse complete single-file indexes when content, embedding inputs, and model
+  identity match; refresh metadata and retain an explicit force-reindex option.
+- Add an opt-in, local-assets-only BERT/WordPiece adapter with optional ONNX
+  Runtime/tokenizer peers, content-based identity, and native-resource disposal.
+- Record performance, parity, and quantization evidence under
+  `benchmarks/results/efficiency-2026-09-06/`; quantization remains opt-in.
+
+
 ## 0.3.1 — 2026-08-13 (security patch)
 
 **Local release candidate; not published. npm `latest` remains 0.3.0.** The candidate combines

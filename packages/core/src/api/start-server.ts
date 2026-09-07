@@ -167,6 +167,7 @@ function resolveHybridSearchOptions(descriptor: unknown): HybridSearchOptions {
 
 async function teardownRuntime(rt: Runtime): Promise<void> {
   await rt.watcher.close().catch(() => undefined);
+  await rt.embedder.dispose?.();
   try {
     rt.store.close();
   } catch {

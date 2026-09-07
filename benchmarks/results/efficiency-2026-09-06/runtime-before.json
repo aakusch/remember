@@ -1,0 +1,30 @@
+{
+  "backend": "local",
+  "source": "/Users/aaron/Desktop/Repos/Personal/remember-next-wave1",
+  "model": "BAAI/bge-small-en-v1.5",
+  "dtype": "fp32",
+  "batch": 8,
+  "node": "v25.8.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "modelId": "BAAI/bge-small-en-v1.5",
+  "measurements": {
+    "coldMs": 218.679625,
+    "embedMs": 3092.7137920000005,
+    "queryDuringEmbeddingMs": 3082.506833,
+    "queryIncludingSchedulingMs": 3082.7113329999997,
+    "schedulingDelayMs": 0.2039169999999899,
+    "initialIndexMs": 2814.9527909999997,
+    "chunks": 48,
+    "unchangedIndexMs": [
+      2870.6391250000006,
+      2818.8747920000005,
+      2664.669749999999
+    ],
+    "repeatedEmbeddingCalls": 3,
+    "vectorHash": "b5183518da98e99d39832dc68a632fe0caf3444d350f29d9348a4bd120282d6a"
+  },
+  "maxRssBytes": 1714487296,
+  "rssBytes": 1714487296,
+  "elapsedMs": 14530.224083
+}

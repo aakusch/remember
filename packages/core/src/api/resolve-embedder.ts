@@ -26,6 +26,13 @@ export async function resolveEmbedder(raw: RememberConfig): Promise<Embedder> {
     return createHashEmbedder(384);
   }
 
+  // An explicit local-only adapter must not be redirected to a remote API
+  // merely because another application exported OPENAI_API_KEY.
+  if (descriptor?._kind === 'embedder:textOnnx') {
+    const { createTextOnnxEmbedder } = await import('../embedders/text-onnx.js');
+    return createTextOnnxEmbedder(descriptor.opts as unknown as import('../embedders/text-onnx.js').TextOnnxOptions);
+  }
+
   if (process.env.OPENAI_API_KEY) {
     // Only carry the configured model when it's actually an OpenAI model; a
     // local-onnx model name (e.g. bge-small) is meaningless to OpenAI.
@@ -53,5 +60,5 @@ export async function resolveEmbedder(raw: RememberConfig): Promise<Embedder> {
   }
 
   const model = (descriptor?.opts?.model as string | undefined) ?? undefined;
-  return createLocalOnnxEmbedder({ model });
+  return createLocalOnnxEmbedder({ model, batchSize: descriptor?.opts?.batchSize as number | undefined });
 }
