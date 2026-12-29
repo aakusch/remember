@@ -2,7 +2,7 @@
 
 A hands-on walkthrough that takes about 15 minutes. By the end you'll have a working wiki, indexed content, external content brought in as markdown, and an AI agent answering questions against it — all from the terminal and the HTTP API.
 
-> **Prerequisites:** Node 20+, npm (pnpm 9+ / yarn work too), and a terminal.
+> **Prerequisites:** Node 22+, npm (pnpm 9+ / yarn work too), and a terminal. Node 20 also works, but installing there needs a C++ compiler and Python 3.
 >
 > The open-source engine is **CLI + API only** — there is no browser UI. (The browser viewer/editor is a **Pro** feature.)
 

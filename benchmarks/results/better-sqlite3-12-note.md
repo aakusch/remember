@@ -10,6 +10,10 @@ engine at all, and the failure surfaces as a compiler error rather than anything
 `^12` publishes prebuilds for current Node, so `prebuild-install` succeeds and the toolchain
 requirement disappears.
 
+**Correction, 2026-12-29:** this holds for Node 22, 24, 25 and 26 only. `better-sqlite3` 12.10 and later
+publish no prebuilt binary for Node 20 (ABI 115), and `^12` resolves to 12.11.1, so an install on
+Node 20 still compiles from source. 12.9.0 was the last release with one.
+
 ## Measured
 
 Clean `npm install <pkg> --omit=dev` into an empty project, darwin-arm64, Node v25.8.1:

@@ -159,7 +159,8 @@ Nothing else from that wave needs porting: the document-pool dials, MaxP, TM2C2 
 reranker re-test all measured negative or neutral. Read
 `../remember-pro-next/docs/handoff-2026-09-03-wave2.md` before touching ranking here. Also from
 that wave: `better-sqlite3` `^11` compiles from source on Node 25 (19 s, 27 MB); Pro's `^12`
-downloads a prebuilt in 2 s — a packaging fix worth taking with the next release.
+downloads a prebuilt in 2 s. Node 20 is the exception: 12.10 and later ship no prebuilt for it, so an
+install there compiles from source. The Docker image uses Node 22 for that reason.
 
 ## Dev / build / test
 

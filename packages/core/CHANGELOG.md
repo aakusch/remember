@@ -14,6 +14,8 @@
   - Integers above `Number.MAX_SAFE_INTEGER` are rejected.
 - Move to zod 4.6.6 or later, which fixes memory exhaustion when validating very large arrays
   (GHSA-mrhx-c7xc-m3w5).
+- Document that installing on Node 20 needs a C++ compiler and Python 3: `better-sqlite3` 12.10 and later
+  publish no prebuilt binary for it. This already applies to 0.3.2.
 - Raise `@modelcontextprotocol/sdk` to `^1.32.0`, past advisories published after 0.3.1.
 
 ## 0.3.1 — 2026-08-13 (security patch)
