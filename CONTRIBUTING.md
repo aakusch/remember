@@ -12,7 +12,8 @@ pnpm --filter @useremember/core build
 pnpm --filter @useremember/core test
 ```
 
-Requirements: Node 20+, pnpm 9+.
+Requirements: Node 20+, pnpm 9+. On Node 20 you also need a C++ compiler and Python 3, because
+`better-sqlite3` has no prebuilt binary for it.
 
 ## Run the dev stack
 

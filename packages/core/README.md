@@ -32,6 +32,11 @@ Node ≥ 20, macOS or Linux. Windows is not yet verified — CI runs it, but as 
 informational job (two native modules plus an ONNX runtime; prebuilt binaries
 are not guaranteed for every target).
 
+**Node 20 needs a C++ compiler and Python 3 to install.** `better-sqlite3` 12.10 and later publish no
+prebuilt binary for Node 20, so npm compiles it during install (Debian/Ubuntu:
+`apt-get install -y python3 make g++`; macOS: `xcode-select --install`). Node 22, 24,
+25 and 26 download a prebuilt binary, so prefer one of those.
+
 **Indexing needs roughly 2 GB of free memory.** The embedding model runs in
 native memory outside the JS heap, so `--max-old-space-size` does not cap it,
 and the requirement is nearly flat in corpus size — measured peak RSS was about

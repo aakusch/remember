@@ -17,6 +17,9 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
   - The MCP tool input schemas no longer declare `additionalProperties: false`. Unknown arguments are
     still ignored.
   - Integers above `Number.MAX_SAFE_INTEGER` are rejected.
+- The Docker image runs on Node 22 instead of Node 20.
+- Document that installing on Node 20 needs a C++ compiler and Python 3: `better-sqlite3` 12.10 and later
+  publish no prebuilt binary for it. This already applies to 0.3.2.
 
 ### Security
 
