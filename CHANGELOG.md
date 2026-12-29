@@ -5,13 +5,17 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
 
 ## [Unreleased]
 
-No changes yet.
+### Security
+
+- Raise dependencies with high or critical advisories published after 0.3.1: `@modelcontextprotocol/sdk`
+  to `^1.32.0` for every install, plus repository-only overrides for `js-yaml`, `fast-uri`, `sharp`,
+  `tar`, `proxy-addr`, `body-parser`, and `cross-spawn`. Consumers get those through their own
+  dependency resolution, not from this package.
 
 ## [0.3.1] - 2026-08-13
 
-Local release candidate; not published. npm `latest` remains `0.3.0`. This candidate combines the
-multi-format ingestion work below with a security and durability patch. It must not be described as
-available until the packed artifact and publication have completed.
+Published to npm on 2026-09-03. Combines the multi-format ingestion work below with a security and
+durability patch.
 
 ### Added
 
@@ -85,7 +89,7 @@ available until the packed artifact and publication have completed.
 
 ## [0.3.0] - 2026-08-02
 
-Published to npm on 2026-08-03 and currently `latest`. Agent-native onboarding and a native MCP
+Published to npm on 2026-08-03. Agent-native onboarding and a native MCP
 server, a corpus-health command, the removal of built-in connectors, plus security, quality, and
 supply-chain fixes.
 
