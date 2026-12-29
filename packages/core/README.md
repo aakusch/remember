@@ -12,7 +12,7 @@ into ranked, source-cited evidence for humans and agents. Provides:
 
 ## Status
 
-**v0.3.2, published to npm.** In this CLI- and MCP-first OSS release,
+**v0.4.0.** In this CLI- and MCP-first OSS release,
 indexing, SQLite/sqlite-vec storage,
 concurrent BM25 + vector retrieval, weighted RRF over a bounded candidate set,
 path/heading signals, page-diversity backfill, structured ranking traces,
@@ -31,6 +31,11 @@ but reaches no stage.
 Node ≥ 20, macOS or Linux. Windows is not yet verified — CI runs it, but as an
 informational job (two native modules plus an ONNX runtime; prebuilt binaries
 are not guaranteed for every target).
+
+**Node 20 needs a C++ compiler and Python 3 to install.** `better-sqlite3` 12.10 and later publish no
+prebuilt binary for Node 20, so npm compiles it during install (Debian/Ubuntu:
+`apt-get install -y python3 make g++`; macOS: `xcode-select --install`). Node 22, 24,
+25 and 26 download a prebuilt binary, so prefer one of those.
 
 Local embeddings allocate native memory outside the JavaScript heap, so
 `--max-old-space-size` does not cap total memory. Inference now uses batches of

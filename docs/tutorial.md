@@ -2,7 +2,7 @@
 
 A hands-on walkthrough that takes about 15 minutes. By the end you'll have a working wiki, indexed content, external content brought in as markdown, and an AI agent answering questions against it — all from the terminal and the HTTP API.
 
-> **Prerequisites:** Node 20+, npm (pnpm 9+ / yarn work too), and a terminal.
+> **Prerequisites:** Node 22+, npm (pnpm 9+ / yarn work too), and a terminal. Node 20 also works, but installing there needs a C++ compiler and Python 3.
 >
 > The open-source engine is **CLI + API only** — there is no browser UI. (The browser viewer/editor is a **Pro** feature.)
 
@@ -28,7 +28,7 @@ Confirm it's up from another terminal:
 ```bash
 remember status                        # index dashboard: pages, chunks, model
 remember search "getting started" -k 5 # ranked result cards
-curl http://localhost:4320/v1/health   # → {"ok":true,"version":"0.3.2"}
+curl http://localhost:4320/v1/health   # → {"ok":true,"version":"0.4.0"}
 ```
 
 > `remember` lives in the project's `node_modules/.bin`. Prefix the commands

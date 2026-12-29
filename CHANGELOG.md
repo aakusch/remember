@@ -5,8 +5,32 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
 
 ## [Unreleased]
 
+No changes yet.
+
+## [0.4.0] - not yet published
+
+Prepared for release; npm `latest` is still 0.3.2.
+
+### Changed
+
+- **BREAKING: config and MCP validation now use zod 4** (`^4.6.6`, was `^3.23.0`). Valid configs load the
+  same way, apart from very large integers (below). What changes:
+  - Error messages and some issue codes for an invalid config or invalid MCP tool arguments. For example,
+    an unsupported `index.formats` entry is now `invalid_value`, not `invalid_enum_value`.
+  - `ZodError.errors` no longer exists on errors thrown by `loadConfig`; read `.issues`.
+  - The exported `ValidatedConfig` type: `index.formats` is a plain array, not a non-empty tuple. An empty
+    list is still rejected when the config loads.
+  - The MCP tool input schemas no longer declare `additionalProperties: false`. Unknown arguments are
+    still ignored.
+  - Integers above `Number.MAX_SAFE_INTEGER` are rejected.
+- The Docker image runs on Node 22 instead of Node 20.
+- Document that installing on Node 20 needs a C++ compiler and Python 3: `better-sqlite3` 12.10 and later
+  publish no prebuilt binary for it. This already applies to 0.3.2.
+
 ### Security
 
+- Move to zod 4.6.6 or later, which fixes memory exhaustion when validating very large arrays
+  (GHSA-mrhx-c7xc-m3w5).
 - Raise dependencies with high or critical advisories published after 0.3.1: `@modelcontextprotocol/sdk`
   to `^1.32.0` for every install, plus repository-only overrides for `js-yaml`, `fast-uri`, `sharp`,
   `tar`, `proxy-addr`, `body-parser`, and `cross-spawn`. Consumers get those through their own

@@ -5,7 +5,7 @@ Operating brief for an agent working in this repo. Read this before editing.
 ## What this is
 
 `@useremember/core` — the **MIT, open-source "basic" retrieval engine** for `remember`,
-published to npm (`0.3.2` is **live** on `latest`), public. Local-first, **CLI + HTTP API only — there is
+published to npm (`0.3.2` is **live** on `latest`; `0.4.0` is prepared here, not published), public. Local-first, **CLI + HTTP API only — there is
 no browser UI in this repo.** It is a real, useful search engine and the top of the funnel.
 
 Verify with `npm view @useremember/core version` before repeating that number. This line read
@@ -159,7 +159,8 @@ Nothing else from that wave needs porting: the document-pool dials, MaxP, TM2C2 
 reranker re-test all measured negative or neutral. Read
 `../remember-pro-next/docs/handoff-2026-09-03-wave2.md` before touching ranking here. Also from
 that wave: `better-sqlite3` `^11` compiles from source on Node 25 (19 s, 27 MB); Pro's `^12`
-downloads a prebuilt in 2 s — a packaging fix worth taking with the next release.
+downloads a prebuilt in 2 s. Node 20 is the exception: 12.10 and later ship no prebuilt for it, so an
+install there compiles from source. The Docker image uses Node 22 for that reason.
 
 ## Dev / build / test
 
