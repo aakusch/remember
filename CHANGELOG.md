@@ -5,6 +5,33 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: config and MCP validation now use zod 4** (`^4.6.6`, was `^3.23.0`). Valid configs load the
+  same way, apart from very large integers (below). What changes:
+  - Error messages and some issue codes for an invalid config or invalid MCP tool arguments. For example,
+    an unsupported `index.formats` entry is now `invalid_value`, not `invalid_enum_value`.
+  - `ZodError.errors` no longer exists on errors thrown by `loadConfig`; read `.issues`.
+  - The exported `ValidatedConfig` type: `index.formats` is a plain array, not a non-empty tuple. An empty
+    list is still rejected when the config loads.
+  - The MCP tool input schemas no longer declare `additionalProperties: false`. Unknown arguments are
+    still ignored.
+  - Integers above `Number.MAX_SAFE_INTEGER` are rejected.
+
+### Security
+
+- Move to zod 4.6.6 or later, which fixes memory exhaustion when validating very large arrays
+  (GHSA-mrhx-c7xc-m3w5).
+- Raise dependencies with high or critical advisories published after 0.3.1: `@modelcontextprotocol/sdk`
+  to `^1.32.0` for every install, plus repository-only overrides for `js-yaml`, `fast-uri`, `sharp`,
+  `tar`, `proxy-addr`, `body-parser`, and `cross-spawn`. Consumers get those through their own
+  dependency resolution, not from this package.
+
+## [0.3.1] - 2026-08-13
+
+Published to npm on 2026-09-03. Combines the multi-format ingestion work below with a security and
+durability patch.
+
 ### Added
 
 - **Multi-format ingestion** via [`@firecrawl/anydoc`](https://github.com/firecrawl/anydoc)
@@ -56,11 +83,30 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
 - The markdown format now also claims `.markdown`, which the walker previously
   skipped. This is the only behaviour change on the default path.
 
+### Security
+
+- Fail closed when a dangling or looping symlink under `content/` would otherwise be followed by a
+  page write outside the configured content root.
+- Stop putting the admin token and a privileged HTTP write instruction into the generated agent
+  guide. The guide now leads with MCP/CLI access and filesystem-canonical writes.
+- Compare configured admin tokens in constant time and retain the existing real-path containment
+  checks.
+
+### Fixed
+
+- Make `full` reindex actually reprocess unchanged files, index on boot when the database is empty,
+  and keep the Docker/Compose runtime aligned with the generated configuration.
+- Give actionable recovery instructions for corrupt, incompatible, read-only, or locked derived
+  index databases.
+- Add durability coverage for interrupted indexes, corrupt databases, and concurrent readers.
+- Add informational Windows CI while keeping Windows explicitly unverified for release support.
+- Record measured indexing cost, including the roughly 2 GB free-memory requirement.
+
 ## [0.3.0] - 2026-08-02
 
-Pre-launch release — staged for publish; npm latest is still `0.2.6`.
-Agent-native onboarding and a native MCP server, a corpus-health command, the
-removal of built-in connectors, plus security, quality, and supply-chain fixes.
+Published to npm on 2026-08-03. Agent-native onboarding and a native MCP
+server, a corpus-health command, the removal of built-in connectors, plus security, quality, and
+supply-chain fixes.
 
 ### Removed
 
