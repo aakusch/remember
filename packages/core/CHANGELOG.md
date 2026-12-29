@@ -1,5 +1,21 @@
 # Changelog — @useremember/core
 
+## Unreleased
+
+- **BREAKING: config and MCP validation now use zod 4** (`^4.6.6`, was `^3.23.0`). Valid configs load the
+  same way, apart from very large integers (below). What changes:
+  - Error messages and some issue codes for an invalid config or invalid MCP tool arguments. For example,
+    an unsupported `index.formats` entry is now `invalid_value`, not `invalid_enum_value`.
+  - `ZodError.errors` no longer exists on errors thrown by `loadConfig`; read `.issues`.
+  - The exported `ValidatedConfig` type: `index.formats` is a plain array, not a non-empty tuple. An empty
+    list is still rejected when the config loads.
+  - The MCP tool input schemas no longer declare `additionalProperties: false`. Unknown arguments are
+    still ignored.
+  - Integers above `Number.MAX_SAFE_INTEGER` are rejected.
+- Move to zod 4.6.6 or later, which fixes memory exhaustion when validating very large arrays
+  (GHSA-mrhx-c7xc-m3w5).
+- Raise `@modelcontextprotocol/sdk` to `^1.32.0`, past advisories published after 0.3.1.
+
 ## 0.3.1 — 2026-08-13 (security patch)
 
 Published to npm 2026-09-03. Combines multi-format ingestion with two fixes found by an audit of the

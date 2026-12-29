@@ -81,7 +81,7 @@
     "remark-parse": "^11.0.0",
     "sqlite-vec": "^0.1.4",
     "unified": "^11.0.5",
-    "zod": "^3.23.0"
+    "zod": "^4.6.6"
   },
   "peerDependencies": {
     "@firecrawl/anydoc": "^0.1.2",
