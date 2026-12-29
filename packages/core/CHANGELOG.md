@@ -2,9 +2,8 @@
 
 ## 0.3.1 — 2026-08-13 (security patch)
 
-**Local release candidate; not published. npm `latest` remains 0.3.0.** The candidate combines
-multi-format ingestion with two fixes found by an audit of the Pro engine's path containment, plus
-recovery guidance for a damaged index. It becomes a recommended upgrade only after publication.
+Published to npm 2026-09-03. Combines multi-format ingestion with two fixes found by an audit of the
+Pro engine's path containment, plus recovery guidance for a damaged index.
 
 - **Optional multi-format ingestion.** PDF uses `@firecrawl/pdf-inspector`; Office, OpenDocument,
   RTF, EPUB, and CSV use `@firecrawl/anydoc`. Markdown remains the only default format, so existing
@@ -47,7 +46,7 @@ recovery guidance for a damaged index. It becomes a recommended upgrade only aft
 
 ## 0.3.0 — 2026-08-02 (MCP, onboarding, doctor, connector removal)
 
-Published to npm 2026-08-03 and currently `latest`. The pre-launch release:
+Published to npm 2026-08-03. The pre-launch release:
 agent-native onboarding and a native MCP server, a corpus-health command, the
 removal of built-in connectors, and a batch of security, quality, and
 supply-chain fixes.
