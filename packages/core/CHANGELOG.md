@@ -2,6 +2,8 @@
 
 ## 0.3.2 — 2026-09-06 (efficiency)
 
+Published to npm 2026-09-07.
+
 - Bound local inference to eight texts per call, serialize concurrent inference,
   and yield between batches. Keep existing model and ranking defaults.
 - Reuse complete single-file indexes when content, embedding inputs, and model

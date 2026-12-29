@@ -12,7 +12,7 @@ into ranked, source-cited evidence for humans and agents. Provides:
 
 ## Status
 
-**v0.3.1, published to npm.** In this CLI- and MCP-first OSS release,
+**v0.3.2, published to npm.** In this CLI- and MCP-first OSS release,
 indexing, SQLite/sqlite-vec storage,
 concurrent BM25 + vector retrieval, weighted RRF over a bounded candidate set,
 path/heading signals, page-diversity backfill, structured ranking traces,

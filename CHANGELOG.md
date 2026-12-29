@@ -12,6 +12,25 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
   `tar`, `proxy-addr`, `body-parser`, and `cross-spawn`. Consumers get those through their own
   dependency resolution, not from this package.
 
+## [0.3.2] - 2026-09-06
+
+Published to npm on 2026-09-07. Lowers the memory and repeat-indexing cost of local embeddings.
+
+### Added
+
+- An opt-in text-ONNX embedder (`@useremember/core/embedders/text-onnx`) that loads local model files
+  only and uses optional ONNX Runtime and tokenizer peer dependencies.
+
+### Changed
+
+- Local embedding runs at most eight texts per model call, one call at a time. Model and ranking
+  defaults are unchanged.
+- Re-indexing one file reuses its stored index when the content, embedding inputs, and model are
+  unchanged; an explicit force option still rebuilds it.
+- `better-sqlite3` moves from `^11.3.0` to `^12.0.0`.
+
+Measurements are in `benchmarks/results/efficiency-2026-09-06/`.
+
 ## [0.3.1] - 2026-08-13
 
 Published to npm on 2026-09-03. Combines the multi-format ingestion work below with a security and

@@ -5,7 +5,7 @@ Operating brief for an agent working in this repo. Read this before editing.
 ## What this is
 
 `@useremember/core` — the **MIT, open-source "basic" retrieval engine** for `remember`,
-published to npm (`0.3.1` is **live** on `latest`), public. Local-first, **CLI + HTTP API only — there is
+published to npm (`0.3.2` is **live** on `latest`), public. Local-first, **CLI + HTTP API only — there is
 no browser UI in this repo.** It is a real, useful search engine and the top of the funnel.
 
 Verify with `npm view @useremember/core version` before repeating that number. This line read
