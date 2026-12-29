@@ -17,12 +17,12 @@ export const configSchema = z.object({
       apiPort: z.number().int().positive().default(4320),
       adminToken: z.string().nullable().default(null),
     })
-    .default({}),
+    .prefault({}),
   search: z
     .object({
       engine: z.unknown().optional(),
     })
-    .default({}),
+    .prefault({}),
   index: z
     .object({
       /**
@@ -42,7 +42,7 @@ export const configSchema = z.object({
         .nonempty()
         .default(['md']),
     })
-    .default({}),
+    .prefault({}),
   schemaVersion: z.number().int().default(1),
 });
 
