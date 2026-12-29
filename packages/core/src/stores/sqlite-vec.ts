@@ -112,7 +112,30 @@ export async function createSqliteVecStore(opts: SqliteVecStoreOptions = {}): Pr
     db.exec(`CREATE VIRTUAL TABLE vec_chunks USING vec0(embedding float[${dim}])`);
   };
 
+  // Prepared once. A valid stamp is insufficient after a partial store write:
+  // every expected chunk must still have both its lexical and vector row.
+  const manifestEntry = db.prepare(`
+    SELECT m.sha256, m.chunk_count, m.last_indexed, m.embedding_key
+    FROM manifest m WHERE m.path = ?
+      AND m.chunk_count = (SELECT COUNT(*) FROM chunks c WHERE c.source_path = m.path)
+      AND m.chunk_count = (
+        SELECT COUNT(*) FROM chunks c
+        JOIN vec_chunks v ON v.rowid = c.rowid
+        JOIN fts_chunks f ON f.rowid = c.rowid
+        WHERE c.source_path = m.path
+      )
+  `);
+
   return {
+    async getManifestEntry(sourcePath) {
+      const row = manifestEntry.get(sourcePath) as
+        | { sha256: string; chunk_count: number; last_indexed: string; embedding_key: string | null }
+        | undefined;
+      if (!row) return undefined;
+      const { embedding_key, ...entry } = row;
+      return { ...entry, ...(embedding_key === null ? {} : { embedding_key }) };
+    },
+
     async upsert(chunks) {
       if (chunks.length === 0) return;
       const insertChunk = db.prepare(
@@ -245,9 +268,9 @@ export async function createSqliteVecStore(opts: SqliteVecStoreOptions = {}): Pr
         return;
       }
       db.prepare(
-        `INSERT OR REPLACE INTO manifest (path, sha256, chunk_count, last_indexed)
-         VALUES (?, ?, ?, ?)`,
-      ).run(sourcePath, entry.sha256, entry.chunk_count, entry.last_indexed);
+        `INSERT OR REPLACE INTO manifest (path, sha256, chunk_count, last_indexed, embedding_key)
+         VALUES (?, ?, ?, ?, ?)`,
+      ).run(sourcePath, entry.sha256, entry.chunk_count, entry.last_indexed, entry.embedding_key ?? null);
     },
 
     async upsertPage(rec: PageRecord) {
@@ -617,6 +640,10 @@ function initSchema(db: Database.Database, dim: number): void {
     );
     CREATE INDEX IF NOT EXISTS idx_page_history_path ON page_history(path, written_at DESC);
   `);
+  const manifestColumns = db.prepare('PRAGMA table_info(manifest)').all() as Array<{ name: string }>;
+  if (!manifestColumns.some((column) => column.name === 'embedding_key')) {
+    db.exec('ALTER TABLE manifest ADD COLUMN embedding_key TEXT');
+  }
   db.exec(`CREATE VIRTUAL TABLE IF NOT EXISTS vec_chunks USING vec0(embedding float[${dim}])`);
 }
 

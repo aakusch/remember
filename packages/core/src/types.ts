@@ -66,6 +66,8 @@ export interface Chunker {
 }
 
 export interface Embedder {
+  /** Release optional native resources when a long-lived runtime is replaced. */
+  dispose?(): Promise<void>;
   readonly dim: number;
   readonly modelId: string;
   /** Max input the model embeds before it truncates (tokens). The chunker sizes to
@@ -290,6 +292,14 @@ export interface PageQuery {
   offset?: number;
 }
 
+export interface ManifestEntry {
+  sha256: string;
+  chunk_count: number;
+  last_indexed: string;
+  /** Identity of the actual embedding inputs; absent on legacy indexes. */
+  embedding_key?: string;
+}
+
 export interface Store {
   upsert(chunks: Array<Chunk & { embedding: number[] }>): Promise<void>;
   deleteByPath(path: string): Promise<number>;
@@ -298,9 +308,12 @@ export interface Store {
   getManifest(): Promise<
     Record<string, { sha256: string; chunk_count: number; last_indexed: string }>
   >;
+  /** Single-path lookup; returns nothing if chunk/FTS/vector rows are incomplete.
+   * Optional for custom stores: omission retains unconditional single-file indexing. */
+  getManifestEntry?(path: string): Promise<ManifestEntry | undefined>;
   updateManifest(
     path: string,
-    entry: { sha256: string; chunk_count: number; last_indexed: string } | null,
+    entry: ManifestEntry | null,
   ): Promise<void>;
   upsertPage(record: PageRecord): Promise<void>;
   deletePage(path: string): Promise<void>;

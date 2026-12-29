@@ -12,7 +12,7 @@ into ranked, source-cited evidence for humans and agents. Provides:
 
 ## Status
 
-**v0.3.1, published to npm.** In this CLI- and MCP-first OSS release,
+**v0.4.0.** In this CLI- and MCP-first OSS release,
 indexing, SQLite/sqlite-vec storage,
 concurrent BM25 + vector retrieval, weighted RRF over a bounded candidate set,
 path/heading signals, page-diversity backfill, structured ranking traces,
@@ -37,11 +37,11 @@ prebuilt binary for Node 20, so npm compiles it during install (Debian/Ubuntu:
 `apt-get install -y python3 make g++`; macOS: `xcode-select --install`). Node 22, 24,
 25 and 26 download a prebuilt binary, so prefer one of those.
 
-**Indexing needs roughly 2 GB of free memory.** The embedding model runs in
-native memory outside the JS heap, so `--max-old-space-size` does not cap it,
-and the requirement is nearly flat in corpus size — measured peak RSS was about
-0.7 GB on 3 documents and 1.75 GB on 496. Size containers accordingly. Searching
-an existing index is far cheaper; the cost is the indexing pass.
+Local embeddings allocate native memory outside the JavaScript heap, so
+`--max-old-space-size` does not cap total memory. Inference now uses batches of
+eight texts and yields between batches; measure your own corpus before setting
+container limits. The repository's `benchmarks/results/efficiency-2026-09-06/`
+records the before/after workload and its limits.
 
 Measured on a 496-document, 2.3 MB Markdown vault (macOS ARM, Node 20,
 `bge-small-en-v1.5`): full index 113s → 3,117 chunks in an 11 MB database;
@@ -75,3 +75,57 @@ export default defineConfig({
 ```
 
 See the [architecture overview](../../docs/architecture.md) for the full API surface.
+
+
+## Lower-memory local inference
+
+The normal local embedder limits each inference call to eight texts and shares
+one inference queue across concurrent callers. It yields between batches so
+queries can run during a large document's indexing. Override the batch size with
+`defaults.embedder.localOnnx({ batchSize: 8 })` when measuring a different budget.
+Ranking weights, model precision, pooling, and chunking defaults are unchanged.
+
+Single-file indexing still reads and parses the document to refresh metadata.
+It skips embedding and chunk/FTS/vector rewrites when the bytes, actual chunk/embedding
+inputs, model identity, and stored chunk/FTS/vector counts agree. Existing indexes
+receive an additive manifest column; legacy entries acquire a signature on their
+next single-file reindex. Library callers can request
+`indexer.indexOne(root, path, { force: true })` to rebuild explicitly.
+
+An experimental text-only adapter avoids installing Transformers.js and its
+image/browser dependencies. Install its optional peers in the wiki project:
+
+```bash
+npm install onnxruntime-node@1.21.0 @huggingface/tokenizers@0.1.3
+```
+
+Supply an immutable local BERT/WordPiece model directory containing
+`config.json`, `tokenizer.json`, `tokenizer_config.json`, and `onnx/model.onnx`:
+
+```ts
+import { defineConfig, defaults } from '@useremember/core';
+
+export default defineConfig({
+  pipeline: {
+    embedder: defaults.embedder.textOnnx({
+      directory: '/absolute/path/to/bge-small-en-v1.5',
+      batchSize: 8,
+    }),
+  },
+});
+```
+
+Keep the rest of your existing config. This adapter performs no downloads and
+an explicit selection stays local even if `OPENAI_API_KEY` is set. It supports
+BERT/WordPiece with right padding, right truncation, and mean pooling; other
+architectures continue to use the normal adapter. BGE-small is the model verified
+by this study; other exports need their own parity checks. Its content-based model
+identity causes the normal full reindex when switching adapters or model assets.
+
+For library use, `createTextOnnxEmbedder` is available from
+`@useremember/core/embedders/text-onnx`; await creation and call `dispose()` when finished.
+
+`dtype: 'q8'` selects `onnx/model_quantized.onnx` from the supplied directory.
+Quantization changes retrieval results and remains opt-in; it is not a
+quality-neutral default. Existing installations do not change precision or
+inference library automatically.

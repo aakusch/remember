@@ -256,7 +256,7 @@ const PACKAGE_TEMPLATE = (name: string) => ({
   },
   dependencies: {
     // Pinned to a real published range; `*` reads as "unmaintained" on a scaffold.
-    '@useremember/core': '^0.3.0',
+    '@useremember/core': '^0.4.0',
     // The local BGE embedder needs @huggingface/transformers. The engine declares
     // it only as an OPTIONAL peer (so `npm install @useremember/core` stays lean and
     // audit-clean — transformers transitively pulls sharp/onnxruntime), so a real

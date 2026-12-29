@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { embeddingKey } from './embedding-key.js';
 import {
   isDocumentParser,
   type Chunker,
@@ -146,6 +147,7 @@ export function createIndexer(opts: IndexerOptions) {
               sha256: entry.sha256,
               chunk_count: 0,
               last_indexed: nowIso,
+              embedding_key: embeddingKey(opts.embedder, [], []),
             });
             filesIndexed++;
             continue;
@@ -157,7 +159,9 @@ export function createIndexer(opts: IndexerOptions) {
           }
 
           onProgress?.({ stage: 'embed', path: entry.path, total: chunks.length });
-          const vectors = await opts.embedder.embed(chunks.map((c) => c.text));
+          const texts = chunks.map((c) => c.text);
+          const key = embeddingKey(opts.embedder, chunks, texts);
+          const vectors = await opts.embedder.embed(texts);
           const withVectors = chunks.map((c, i) => ({ ...c, embedding: vectors[i]! }));
 
           onProgress?.({ stage: 'store', path: entry.path });
@@ -167,6 +171,7 @@ export function createIndexer(opts: IndexerOptions) {
             sha256: entry.sha256,
             chunk_count: chunks.length,
             last_indexed: nowIso,
+            embedding_key: key,
           });
           filesIndexed++;
           chunksAdded += chunks.length;
@@ -198,7 +203,11 @@ export function createIndexer(opts: IndexerOptions) {
       };
     },
 
-    async indexOne(root: string, relPath: string): Promise<{ chunks_added: number }> {
+    async indexOne(
+      root: string,
+      relPath: string,
+      options: { force?: boolean } = {},
+    ): Promise<{ chunks_added: number }> {
       const { promises: fs } = await import('node:fs');
       const { createHash } = await import('node:crypto');
       // Enforce content-root containment here rather than trusting the caller.
@@ -245,7 +254,16 @@ export function createIndexer(opts: IndexerOptions) {
         c.id = `${relPath}#${c.chunk_idx}`;
       }
 
-      const vectors = await opts.embedder.embed(chunks.map((c) => c.text));
+      const texts = chunks.map((c) => c.text);
+      const key = embeddingKey(opts.embedder, chunks, texts);
+      const previous = options.force ? undefined : await opts.store.getManifestEntry?.(relPath);
+      if (previous?.sha256 === sha256 && previous.embedding_key === key &&
+          previous.chunk_count === chunks.length) {
+        // Page metadata was refreshed above: timestamps can change without
+        // changing the bytes. Preserve the existing embedding rows.
+        return { chunks_added: 0 };
+      }
+      const vectors = await opts.embedder.embed(texts);
       const withVectors = chunks.map((c, i) => ({ ...c, embedding: vectors[i]! }));
 
       await opts.store.deleteByPath(relPath);
@@ -254,6 +272,7 @@ export function createIndexer(opts: IndexerOptions) {
         sha256,
         chunk_count: chunks.length,
         last_indexed: nowIso,
+        embedding_key: key,
       });
 
       return { chunks_added: chunks.length };

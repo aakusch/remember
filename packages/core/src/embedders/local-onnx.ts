@@ -1,6 +1,9 @@
 import type { Embedder } from '../types.js';
+import { createBatchedInference } from './batched.js';
 
 export interface LocalOnnxEmbedderOptions {
+  /** Maximum texts per inference call, shared across concurrent requests. Default 8. */
+  batchSize?: number;
   model?: string;
   dim?: number;
 }
@@ -131,12 +134,7 @@ export function createLocalOnnxEmbedder(opts: LocalOnnxEmbedderOptions = {}): Em
     return pipelinePromise;
   }
 
-  return {
-    dim,
-    modelId,
-    maxInputTokens: MODEL_MAX_TOKENS[modelId] ?? 512,
-    async embed(texts) {
-      if (texts.length === 0) return [];
+  const infer = createBatchedInference(opts.batchSize ?? 8, async (texts) => {
       const pipe = (await getPipeline()) as (
         input: string | string[],
         opts: { pooling: 'mean' | 'cls'; normalize: boolean },
@@ -151,6 +149,12 @@ export function createLocalOnnxEmbedder(opts: LocalOnnxEmbedderOptions = {}): Em
         result[i] = Array.from(slice);
       }
       return result;
-    },
+  });
+
+  return {
+    dim,
+    modelId,
+    maxInputTokens: MODEL_MAX_TOKENS[modelId] ?? 512,
+    embed: infer,
   };
 }

@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { init } from '../src/cli/commands/init.js';
+import { VERSION } from '../src/version.js';
 
 let tmp: string;
 
@@ -41,7 +42,8 @@ describe('remember init scaffold', () => {
     const dir = path.join(tmp, 'wiki');
     await init(dir);
     const pkg = JSON.parse(await fs.readFile(path.join(dir, 'package.json'), 'utf8'));
-    expect(pkg.dependencies['@useremember/core']).toMatch(/^\^0\.3\./);
+    const [major, minor] = VERSION.split('.');
+    expect(pkg.dependencies['@useremember/core']).toBe(`^${major}.${minor}.0`);
     // OSS is CLI + API only — the browser UI is a Pro feature. The scaffold
     // must not pull in the deprecated @useremember/viewer package.
     expect(pkg.dependencies['@useremember/viewer']).toBeUndefined();

@@ -27,7 +27,11 @@ export const chunker = {
 };
 
 export const embedder = {
-  localOnnx(opts: { model?: string } = {}) {
+  /** Opt-in local BERT/WordPiece inference; model assets must already exist. */
+  textOnnx(opts: { directory: string; dtype?: 'fp32' | 'q8'; batchSize?: number }) {
+    return { _kind: 'embedder:textOnnx', opts } as const;
+  },
+  localOnnx(opts: { model?: string; batchSize?: number } = {}) {
     return {
       _kind: 'embedder:localOnnx',
       opts: { model: 'BAAI/bge-small-en-v1.5', ...opts },

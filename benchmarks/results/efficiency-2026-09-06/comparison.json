@@ -1,0 +1,38 @@
+{
+  "comparisons": {
+    "ci": {
+      "corpus_hash_equal": true,
+      "questions_hash_equal": true,
+      "cases_before": 30,
+      "cases_after": 30,
+      "case_differences": [],
+      "quality_metric_differences": {}
+    },
+    "fast": {
+      "corpus_hash_equal": true,
+      "questions_hash_equal": true,
+      "cases_before": 30,
+      "cases_after": 30,
+      "case_differences": [],
+      "quality_metric_differences": {}
+    }
+  },
+  "maximum_absolute_vector_differences": {
+    "fp32": {
+      "mixed": 5.960464477539063e-08,
+      "singles": 5.960464477539063e-08,
+      "concurrent": 5.960464477539063e-08
+    }
+  },
+  "synthetic_workload": {
+    "peak_rss_before_bytes": 1714487296,
+    "peak_rss_after_bytes": 624951296,
+    "rss_reduction_fraction": 0.6354879400634532,
+    "median_unchanged_index_ms_before": 2818.8747920000005,
+    "median_unchanged_index_ms_after": 12.793416999999863,
+    "embedding_calls_for_3_unchanged_updates_before": 3,
+    "embedding_calls_for_3_unchanged_updates_after": 0,
+    "vectors_byte_identical": true
+  },
+  "install_reduction_fraction": 0.3872130210781467
+}

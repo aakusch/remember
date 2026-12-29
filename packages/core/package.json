@@ -1,7 +1,7 @@
 {
   "name": "@useremember/core",
-  "version": "0.3.1",
-  "description": "Headless retrieval engine for remember — indexing, hybrid search, ranking, HTTP API, and CLI.",
+  "version": "0.4.0",
+  "description": "Headless retrieval engine for remember \u2014 indexing, hybrid search, ranking, HTTP API, and CLI.",
   "license": "MIT",
   "keywords": [
     "wiki",
@@ -45,7 +45,11 @@
     "./search/evidence": "./dist/search/evidence.js",
     "./evaluation": "./dist/evaluation/index.js",
     "./query-planners/passthrough": "./dist/query-planners/passthrough.js",
-    "./rerankers/none": "./dist/rerankers/none.js"
+    "./rerankers/none": "./dist/rerankers/none.js",
+    "./embedders/text-onnx": {
+      "types": "./dist/embedders/text-onnx.d.ts",
+      "import": "./dist/embedders/text-onnx.js"
+    }
   },
   "bin": {
     "remember": "bin/remember.js"
@@ -86,7 +90,9 @@
   "peerDependencies": {
     "@firecrawl/anydoc": "^0.1.2",
     "@firecrawl/pdf-inspector": "^1.11.2",
-    "@huggingface/transformers": "^3.0.0"
+    "@huggingface/transformers": "^3.0.0",
+    "@huggingface/tokenizers": "0.1.3",
+    "onnxruntime-node": "1.21.0"
   },
   "peerDependenciesMeta": {
     "@huggingface/transformers": {
@@ -97,6 +103,12 @@
     },
     "@firecrawl/pdf-inspector": {
       "optional": true
+    },
+    "@huggingface/tokenizers": {
+      "optional": true
+    },
+    "onnxruntime-node": {
+      "optional": true
     }
   },
   "devDependencies": {
@@ -106,7 +118,9 @@
     "@types/node": "^20.14.0",
     "tsx": "^4.16.0",
     "typescript": "^5.5.0",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "@huggingface/tokenizers": "0.1.3",
+    "onnxruntime-node": "1.21.0"
   },
   "engines": {
     "node": ">=20"

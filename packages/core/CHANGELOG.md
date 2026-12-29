@@ -1,6 +1,6 @@
 # Changelog — @useremember/core
 
-## Unreleased
+## 0.4.0 — not yet published (zod 4, dependency security)
 
 - **BREAKING: config and MCP validation now use zod 4** (`^4.6.6`, was `^3.23.0`). Valid configs load the
   same way, apart from very large integers (below). What changes:
@@ -17,6 +17,19 @@
 - Document that installing on Node 20 needs a C++ compiler and Python 3: `better-sqlite3` 12.10 and later
   publish no prebuilt binary for it. This already applies to 0.3.2.
 - Raise `@modelcontextprotocol/sdk` to `^1.32.0`, past advisories published after 0.3.1.
+
+## 0.3.2 — 2026-09-06 (efficiency)
+
+Published to npm 2026-09-07.
+
+- Bound local inference to eight texts per call, serialize concurrent inference,
+  and yield between batches. Keep existing model and ranking defaults.
+- Reuse complete single-file indexes when content, embedding inputs, and model
+  identity match; refresh metadata and retain an explicit force-reindex option.
+- Add an opt-in, local-assets-only BERT/WordPiece adapter with optional ONNX
+  Runtime/tokenizer peers, content-based identity, and native-resource disposal.
+- Record performance, parity, and quantization evidence under
+  `benchmarks/results/efficiency-2026-09-06/`; quantization remains opt-in.
 
 ## 0.3.1 — 2026-08-13 (security patch)
 

@@ -1,0 +1,30 @@
+{
+  "backend": "local",
+  "source": "/tmp/remember-efficiency-oss",
+  "model": "BAAI/bge-small-en-v1.5",
+  "dtype": "fp32",
+  "batch": 8,
+  "node": "v25.8.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "modelId": "BAAI/bge-small-en-v1.5",
+  "measurements": {
+    "coldMs": 214.73945799999996,
+    "embedMs": 2517.682416,
+    "queryDuringEmbeddingMs": 5.331999999999994,
+    "queryIncludingSchedulingMs": 284.6818339999999,
+    "schedulingDelayMs": 279.34920900000003,
+    "initialIndexMs": 2584.178917,
+    "chunks": 48,
+    "unchangedIndexMs": [
+      10.6875,
+      14.55462500000067,
+      12.793416999999863
+    ],
+    "repeatedEmbeddingCalls": 0,
+    "vectorHash": "b5183518da98e99d39832dc68a632fe0caf3444d350f29d9348a4bd120282d6a"
+  },
+  "maxRssBytes": 624951296,
+  "rssBytes": 624836608,
+  "elapsedMs": 5405.4784580000005
+}

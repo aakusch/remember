@@ -5,7 +5,7 @@ Operating brief for an agent working in this repo. Read this before editing.
 ## What this is
 
 `@useremember/core` — the **MIT, open-source "basic" retrieval engine** for `remember`,
-published to npm (`0.3.1` is **live** on `latest`), public. Local-first, **CLI + HTTP API only — there is
+published to npm (`0.3.2` is **live** on `latest`; `0.4.0` is prepared here, not published), public. Local-first, **CLI + HTTP API only — there is
 no browser UI in this repo.** It is a real, useful search engine and the top of the funnel.
 
 Verify with `npm view @useremember/core version` before repeating that number. This line read
@@ -173,7 +173,7 @@ pnpm test        # full suite
 pnpm --filter @useremember/core benchmark -- --help
 ```
 
-## Measured operating cost (0.3.1)
+## Historical operating cost (before bounded inference)
 
 Real 496-document Markdown vault, 2.3 MB, macOS ARM / Node 20 /
 `bge-small-en-v1.5`. Re-measure before quoting these anywhere.
@@ -195,8 +195,20 @@ also nearly flat in corpus size: ~0.7 GB for 3 documents, ~1.15 GB from 60 to
 250, 1.75 GB at 496. So it is a fixed floor, not a leak — treat ~2 GB as the
 indexing requirement and say so to anyone sizing a container.
 
-If that floor ever needs to come down, the lever is model dtype, not batching:
-`--embedder-dtype` already exists on the benchmark CLI, and a quantized
-`bge-small` would cut model memory. **That is a retrieval study, not a config
-change** — it alters embeddings, so it needs a `PIPELINE_REV` bump, a full
-re-index, and a before/after artifact under `benchmarks/results/`.
+Batching and precision are separate levers. The September 6 implementation uses
+batches of eight, serializes concurrent inference, and yields between batches.
+The generated-workload measurement and its limits are committed under
+`benchmarks/results/efficiency-2026-09-06/`; the older measurements above do not
+establish a corpus-independent native memory floor. Q8 remains a retrieval study,
+not a quality-neutral config change.
+
+## Efficiency update — 2026-09-06
+
+`indexOne` now skips re-embedding when source and actual embedding inputs match a
+complete index. Page metadata still refreshes, legacy manifest entries rebuild
+on their next single-file update, and `{ force: true }` explicitly rebuilds.
+`defaults.embedder.textOnnx({ directory, dtype?, batchSize? })` provides opt-in
+local-assets-only BERT/WordPiece inference using optional native/tokenizer peers.
+Its content-based identity triggers normal model reconciliation. Default model,
+precision, chunking and ranking weights are unchanged. See the package README
+for configuration and the efficiency artifacts for evidence and limitations.
